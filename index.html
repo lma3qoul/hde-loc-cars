@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Souss Auto Rental (Démo) | كراء السيارات بأكادير والمطار</title>
+  <meta name="description" id="page-desc" content="نموذج عرض تفاعلي لوكالة كراء سيارات حديثة واقتصادية بأكادير، إنزكان ومطار أكادير المسيرة. تصميم TiqaPro Digital Agency." />
+  <meta name="robots" content="noindex, follow" />
+
+  <style>
+    :root {
+      --navy: #0b132b;
+      --slate: #1c2541;
+      --cobalt: #2563eb;
+      --cobalt-dark: #1d4ed8;
+      --surface: #f8fafc;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --emerald: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--surface); color: var(--text); line-height: 1.65; }
+
+    .demo-strip { background: #fef3c7; color: #92400e; text-align: center; padding: 7px 12px; font-size: 0.82rem; font-weight: 700; border-bottom: 1px solid #fde68a; }
+
+    header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 1180px; margin: auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand-link { text-decoration: none; color: var(--navy); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; letter-spacing: -0.3px; }
+    .brand-mark { background: var(--navy); color: #fff; width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; }
+    .nav-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lang-btn { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .lang-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .qr-trigger { background: #eff6ff; color: var(--cobalt); border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+
+    .hero { max-width: 1180px; margin: auto; padding: 36px 20px 44px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 24px; } }
+    .eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 800; color: var(--cobalt); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; background: #eff6ff; padding: 5px 12px; border-radius: 6px; }
+    .hero h1 { font-size: 2.15rem; color: var(--navy); line-height: 1.22; margin-bottom: 14px; font-weight: 900; }
+    @media (max-width: 600px) { .hero h1 { font-size: 1.7rem; } }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 9px; font-weight: 700; font-size: 0.92rem; text-decoration: none; cursor: pointer; border: none; transition: 0.2s; }
+    .btn-primary { background: var(--cobalt); color: #fff; }
+    .btn-primary:hover { background: var(--cobalt-dark); }
+    .btn-secondary { background: var(--white); color: var(--navy); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--navy); }
+    .hero-frame { background: var(--white); padding: 14px; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(11,19,43,0.06); }
+    .hero-frame img { width: 100%; height: 270px; object-fit: cover; border-radius: 12px; display: block; }
+    .hero-caption { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .section { max-width: 1180px; margin: auto; padding: 36px 20px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 26px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .sec-head h2 { font-size: 1.65rem; color: var(--navy); font-weight: 900; }
+    .sec-head p { color: var(--muted); font-size: 0.92rem; }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: var(--white); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .car-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+    .car-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15,23,42,0.06); }
+    .car-card img { width: 100%; height: 205px; object-fit: cover; background: #f1f5f9; }
+    .car-content { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .car-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .car-top h3 { font-size: 1.15rem; color: var(--navy); font-weight: 800; }
+    .car-rate { font-weight: 900; color: var(--cobalt); font-size: 1.05rem; white-space: nowrap; }
+    .car-rate small { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .car-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .spec-pill { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+    .book-trigger { margin-top: auto; width: 100%; background: var(--navy); color: #fff; }
+    .book-trigger:hover { background: var(--cobalt); }
+
+    .booking-panel { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(11,19,43,0.05); margin-top: 20px; }
+    .booking-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 18px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field select, .field input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.94rem; background: var(--white); color: var(--text); }
+    .summary-strip { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .total-figure { font-size: 1.45rem; font-weight: 900; color: var(--navy); }
+    .discount-badge { display: inline-block; background: #dcfce7; color: var(--emerald); font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 6px; margin-inline-start: 8px; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 24px; }
+    .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .info-card h4 { color: var(--navy); font-size: 1.02rem; margin-bottom: 8px; font-weight: 800; }
+    .info-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .utility-bar { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+    .util-btn { background: var(--white); border: 1px solid var(--border); color: var(--navy); padding: 10px 16px; border-radius: 9px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .util-btn:hover { border-color: var(--navy); }
+
+    .wa-float { position: fixed; bottom: 20px; inset-inline-end: 20px; background: var(--whatsapp); color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; text-decoration: none; box-shadow: 0 8px 20px rgba(22,163,74,0.35); z-index: 90; display: inline-flex; align-items: center; gap: 8px; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(11,19,43,0.75); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--white); border-radius: 18px; max-width: 390px; width: 100%; padding: 28px; text-align: center; }
+    .qr-frame { width: 200px; height: 200px; margin: 16px auto; border: 3px solid var(--navy); border-radius: 12px; padding: 8px; }
+
+    footer { background: var(--navy); color: #94a3b8; text-align: center; padding: 32px 20px; font-size: 0.86rem; margin-top: 48px; }
+    footer a { color: #fff; text-decoration: none; font-weight: 700; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #qr-modal, #qr-modal * { visibility: visible; }
+      #qr-modal { position: absolute; inset: 0; background: #fff; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<div class="demo-strip" id="demo-banner">
+  ✨ نموذج عرض تفاعلي (Démo Live) من تصميم وكالة TiqaPro Digital Agency — قابل للتخصيص الفوري باسم وكالتكم
+</div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand-link">
+      <span class="brand-mark" id="brand-initials">SA</span>
+      <span id="brand-name">Souss Auto Rental (Démo)</span>
+    </a>
+    <div class="nav-controls">
+      <button class="lang-btn active" onclick="setLang('ar', this)">العربية</button>
+      <button class="lang-btn" onclick="setLang('fr', this)">Français</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+      <button class="qr-trigger" onclick="openQR()">QR Card</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow" id="hero-eyebrow">أكادير • إنزكان • مطار أكادير المسيرة</span>
+    <h1 id="hero-title">كراء سيارات حديثة واقتصادية بأفضل الأثمنة وبدون وسطاء</h1>
+    <p id="hero-desc">توصيل مجاني إلى مطار أكادير المسيرة، الفنادق، وإنزكان. أسطول سيارات مراقب ومؤمن بالكامل مع كيلومتراج غير محدود وحجز مباشر عبر واتساب.</p>
+    <div class="hero-cta">
+      <a href="#fleet" class="btn btn-primary" id="cta-fleet">استكشف الأسطول المتوفر</a>
+      <a href="#booking" class="btn btn-secondary" id="cta-calc">احسب تكلفة الكراء</a>
+    </div>
+  </div>
+  <div class="hero-frame">
+    <img src="images (5).webp" alt="Dacia Duster SUV" />
+    <div class="hero-caption">
+      <span id="caption-left">تسليم سريع 24/7 في المطار</span>
+      <span id="caption-right">ابتداءً من 250 DH / يوم</span>
+    </div>
+  </div>
+</section>
+
+<main class="section" id="fleet">
+  <div class="sec-head">
+    <div>
+      <h2 id="fleet-title">أسطول السيارات المتوفرة</h2>
+      <p id="fleet-sub">اختر الفئة المناسبة لرحلتك واضغط للحجز المباشر</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterCars('all', this)" id="tab-all">الكل (6)</button>
+      <button class="tab-btn" onclick="filterCars('eco', this)" id="tab-eco">اقتصادية</button>
+      <button class="tab-btn" onclick="filterCars('suv', this)" id="tab-suv">عائلية SUV</button>
+      <button class="tab-btn" onclick="filterCars('vip', this)" id="tab-vip">بريميوم</button>
+    </div>
+  </div>
+
+  <div class="fleet-grid" id="fleet-grid">
+    <div class="car-card" data-cat="eco">
+      <img src="images (4).webp" alt="Dacia Sandero Stepway" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Dacia Sandero Stepway</h3>
+          <div class="car-rate">250 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">Manuelle</span>
+          <span class="spec-pill">Clim</span>
+          <span class="spec-pill">5 Places</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Dacia Sandero Stepway|250')">حجز هذه السيارة</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="eco">
+      <img src="images (6).webp" alt="Renault Clio 5" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Renault Clio 5</h3>
+          <div class="car-rate">300 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">Manuelle / Auto</span>
+          <span class="spec-pill">CarPlay</span>
+          <span class="spec-pill">Clim</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Renault Clio 5|300')">حجز هذه السيارة</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="eco">
+      <img src="images (7).webp" alt="Peugeot 208 GT Line" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Peugeot 208 GT Line</h3>
+          <div class="car-rate">330 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">i-Cockpit</span>
+          <span class="spec-pill">Clim Auto</span>
+          <span class="spec-pill">5 Places</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Peugeot 208 GT Line|330')">حجز هذه السيارة</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="suv">
+      <img src="images (5).webp" alt="Dacia Duster" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Dacia Duster</h3>
+          <div class="car-rate">380 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">SUV</span>
+          <span class="spec-pill">Grand Coffre</span>
+          <span class="spec-pill">Clim</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Dacia Duster|380')">حجز هذه السيارة</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="vip">
+      <img src="images (1).webp" alt="Volkswagen Golf 8" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Volkswagen Golf 8</h3>
+          <div class="car-rate">500 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">Automatique DSG</span>
+          <span class="spec-pill">Digital Cockpit</span>
+          <span class="spec-pill">Confort</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Volkswagen Golf 8|500')">حجز هذه السيارة</button>
+      </div>
+    </div>
+
+    <div class="car-card" data-cat="suv vip">
+      <img src="images.webp" alt="Hyundai Tucson" loading="lazy" />
+      <div class="car-content">
+        <div class="car-top">
+          <h3>Hyundai Tucson</h3>
+          <div class="car-rate">550 DH <small>/ يوم</small></div>
+        </div>
+        <div class="car-specs">
+          <span class="spec-pill">Diesel</span>
+          <span class="spec-pill">Automatique</span>
+          <span class="spec-pill">SUV VIP</span>
+          <span class="spec-pill">5 Places</span>
+        </div>
+        <button class="btn book-trigger" onclick="selectForBooking('Hyundai Tucson|550')">حجز هذه السيارة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-panel" id="booking">
+    <h3 id="sim-title" style="font-size:1.35rem; color:var(--navy); font-weight:900;">حاسبة الحجز المباشر والخصومات التلقائية</h3>
+    <p id="sim-sub" style="color:var(--muted); font-size:0.9rem;">استفد تلقائياً من خصم -10% لـ 7 أيام فأكثر، و -15% لـ 15 يوماً فأكثر</p>
+
+    <div class="booking-grid">
+      <div class="field">
+        <label id="lbl-car">السيارة المختارة</label>
+        <select id="sel-car" onchange="calcTotal()">
+          <option value="Dacia Sandero Stepway|250">Dacia Sandero Stepway (250 DH/يوم)</option>
+          <option value="Renault Clio 5|300">Renault Clio 5 (300 DH/يوم)</option>
+          <option value="Peugeot 208 GT Line|330">Peugeot 208 GT Line (330 DH/يوم)</option>
+          <option value="Dacia Duster|380">Dacia Duster (380 DH/يوم)</option>
+          <option value="Volkswagen Golf 8|500">Volkswagen Golf 8 (500 DH/يوم)</option>
+          <option value="Hyundai Tucson|550">Hyundai Tucson (550 DH/يوم)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="lbl-date">تاريخ الاستلام</label>
+        <input type="date" id="inp-date" />
+      </div>
+      <div class="field">
+        <label id="lbl-days">عدد الأيام</label>
+        <input type="number" id="inp-days" value="4" min="1" max="60" oninput="calcTotal()" />
+      </div>
+      <div class="field">
+        <label id="lbl-loc">مكان الاستلام</label>
+        <select id="sel-loc">
+          <option value="مطار أكادير المسيرة (مجاناً)">مطار أكادير المسيرة (مجاناً)</option>
+          <option value="أكادير المدينة / الفنادق">أكادير المدينة / الفنادق</option>
+          <option value="إنزكان / الدشيرة الجهادية">إنزكان / الدشيرة الجهادية</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="summary-strip">
+      <div>
+        <span style="font-size:0.85rem; color:var(--muted); display:block;" id="lbl-total">المجموع التقديري:</span>
+        <span class="total-figure" id="total-display">1 000 DH</span>
+        <span class="discount-badge" id="discount-display" style="display:none;"></span>
+      </div>
+      <button onclick="sendWhatsAppBooking()" class="btn btn-primary" style="background:var(--whatsapp);" id="btn-confirm">إرسال طلب الحجز عبر واتساب</button>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h4 id="c1-t">توصيل مجاني للمطار والفنادق</h4>
+      <p id="c1-d">استلم سيارتك فور وصولك إلى مطار أكادير المسيرة أو أمام فندقك في أكادير وإنزكان دون أي رسوم إضافية.</p>
+    </div>
+    <div class="info-card">
+      <h4 id="c2-t">تأمين شامل وكيلومتراج مفتوح</h4>
+      <p id="c2-d">جميع السيارات مؤمنة ومراقبة تقنياً بانتظام مع مساعدة على الطريق 24/7 في جميع مدن المغرب.</p>
+    </div>
+    <div class="info-card">
+      <h4 id="c3-t">حجز مرن وبدون عمولات وسطاء</h4>
+      <p id="c3-d">تواصل مباشر مع الوكالة لتأكيد التوفر فوراً مع خصومات تلقائية للحجوزات الأسبوعية والشهرية.</p>
+    </div>
+  </div>
+
+  <div class="utility-bar">
+    <button class="util-btn" onclick="saveVCF()">📇 حفظ جهة الاتصال (.vcf)</button>
+    <button class="util-btn" onclick="openQR()">🖨️ بطاقة QR للطباعة / PDF</button>
+    <button class="util-btn" onclick="shareWhatsApp()">🎁 شارك النموذج مع صديق</button>
+  </div>
+</main>
+
+<a href="#" onclick="quickChat(); return false;" class="wa-float" id="wa-float-btn">💬 استفسار عبر واتساب</a>
+
+<div class="modal" id="qr-modal">
+  <div class="modal-box">
+    <h3 id="qr-title" style="color:var(--navy); font-weight:900;">Souss Auto Rental (Démo)</h3>
+    <p id="qr-city" style="color:var(--muted); font-size:0.88rem;">أكادير • إنزكان • مطار المسيرة</p>
+    <img id="qr-code-img" class="qr-frame" alt="QR Code" />
+    <p id="qr-phone" dir="ltr" style="font-weight:900; font-size:1.05rem; margin-bottom:16px; color:var(--navy);">+212 600 044 893</p>
+    <div style="display:flex; gap:10px; justify-content:center;" class="no-print">
+      <button onclick="window.print()" class="btn btn-primary" style="background:var(--whatsapp);">طباعة / PDF</button>
+      <button onclick="closeQR()" class="btn btn-secondary">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>TiqaPro Digital Agency (المعقول ديجيتال)</strong></p>
+  <p>🌐 <a href="https://tiqapro.com" target="_blank">tiqapro.com</a> | 📩 <a href="mailto:contact@tiqapro.com">contact@tiqapro.com</a> | 📱 <a href="https://wa.me/212600044893" dir="ltr">+212 600 044 893</a></p>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const isCustom = params.has('nom');
+  const agencyName = params.get('nom') || 'Souss Auto Rental (Démo)';
+  const agencyCity = params.get('ville') || 'أكادير • إنزكان • مطار المسيرة';
+  const agencyWA = (params.get('wa') || '212600044893').replace(/[^0-9]/g, '');
+
+  if (isCustom) {
+    document.getElementById('demo-banner').style.display = 'none';
+  }
+
+  document.getElementById('brand-name').textContent = agencyName;
+  document.getElementById('brand-initials').textContent = agencyName.substring(0, 2).toUpperCase();
+  document.getElementById('qr-title').textContent = agencyName;
+  document.getElementById('qr-city').textContent = agencyCity;
+  document.getElementById('qr-phone').textContent = '+' + agencyWA;
+  document.title = `${agencyName} | كراء السيارات (${agencyCity})`;
+
+  const qrTarget = window.location.href;
+  document.getElementById('qr-code-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrTarget)}`;
+
+  if (params.get('card') === '1') {
+    window.addEventListener('DOMContentLoaded', openQR);
+  }
+
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  document.getElementById('inp-date').value = tomorrow;
+
+  function openQR() { document.getElementById('qr-modal').classList.add('open'); }
+  function closeQR() { document.getElementById('qr-modal').classList.remove('open'); }
+
+  function filterCars(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.car-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat.includes(cat)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function selectForBooking(val) {
+    document.getElementById('sel-car').value = val;
+    calcTotal();
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function calcTotal() {
+    const [, priceStr] = document.getElementById('sel-car').value.split('|');
+    const rate = parseInt(priceStr, 10);
+    const days = Math.max(1, parseInt(document.getElementById('inp-days').value, 10) || 1);
+    let discount = 0;
+    if (days >= 15) discount = 0.15;
+    else if (days >= 7) discount = 0.10;
+
+    const raw = rate * days;
+    const finalTotal = Math.round(raw * (1 - discount));
+    document.getElementById('total-display').textContent = finalTotal.toLocaleString('fr-FR') + ' DH';
+
+    const badge = document.getElementById('discount-display');
+    if (discount > 0) {
+      badge.style.display = 'inline-block';
+      badge.textContent = `-${Math.round(discount * 100)}%`;
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function sendWhatsAppBooking() {
+    const [car, priceStr] = document.getElementById('sel-car').value.split('|');
+    const days = Math.max(1, parseInt(document.getElementById('inp-days').value, 10) || 1);
+    const date = document.getElementById('inp-date').value;
+    const loc = document.getElementById('sel-loc').value;
+    const total = document.getElementById('total-display').textContent;
+    const ref = 'BK-' + Math.floor(1000 + Math.random() * 9000);
+    const msg = `السلام عليكم ${agencyName}، طلب حجز (${ref}):\n🚘 السيارة: ${car}\n📅 تاريخ الاستلام: ${date}\n⏳ المدة: ${days} أيام\n📍 الاستلام: ${loc}\n💵 المجموع التقديري: ${total}`;
+    window.open(`https://wa.me/${agencyWA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function quickChat() {
+    const msg = `السلام عليكم ${agencyName}، أود الاستفسار حول توفر السيارات والأثمنة.`;
+    window.open(`https://wa.me/${agencyWA}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function saveVCF() {
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${agencyName}\nORG:${agencyName}\nTEL;TYPE=CELL:+${agencyWA}\nADR;TYPE=WORK:;;${agencyCity};;;Morocco\nURL:${window.location.href}\nEND:VCARD`;
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${agencyName.replace(/\s+/g, '_')}.vcf`;
+    a.click();
+  }
+
+  function shareWhatsApp() {
+    const text = `اكتشف هذا الموقع التفاعلي لكراء السيارات (${agencyName}):\n${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  const dict = {
+    ar: {
+      dir: 'rtl',
+      eyebrow: agencyCity,
+      title: 'كراء سيارات حديثة واقتصادية بأفضل الأثمنة وبدون وسطاء',
+      desc: 'توصيل مجاني إلى مطار أكادير المسيرة، الفنادق، وإنزكان. أسطول سيارات مراقب ومؤمن بالكامل مع كيلومتراج غير محدود وحجز مباشر عبر واتساب.',
+      ctaFleet: 'استكشف الأسطول المتوفر',
+      ctaCalc: 'احسب تكلفة الكراء',
+      fleetTitle: 'أسطول السيارات المتوفرة',
+      fleetSub: 'اختر الفئة المناسبة لرحلتك واضغط للحجز المباشر',
+      simTitle: 'حاسبة الحجز المباشر والخصومات التلقائية',
+      simSub: 'استفد تلقائياً من خصم -10% لـ 7 أيام فأكثر، و -15% لـ 15 يوماً فأكثر',
+      btnConfirm: 'إرسال طلب الحجز عبر واتساب',
+      waFloat: '💬 استفسار عبر واتساب'
+    },
+    fr: {
+      dir: 'ltr',
+      eyebrow: agencyCity,
+      title: 'Location de voitures récentes & économiques sans intermédiaire',
+      desc: 'Livraison gratuite à l’aéroport Agadir Al Massira, hôtels et Inezgane. Flotte récente, assurée tous risques avec kilométrage illimité et réservation WhatsApp directe.',
+      ctaFleet: 'Découvrir la flotte',
+      ctaCalc: 'Calculer mon tarif',
+      fleetTitle: 'Véhicules disponibles',
+      fleetSub: 'Sélectionnez votre catégorie et réservez en un clic',
+      simTitle: 'Simulateur de réservation & remises longue durée',
+      simSub: 'Remise automatique de -10% dès 7 jours et -15% dès 15 jours',
+      btnConfirm: 'Confirmer sur WhatsApp',
+      waFloat: '💬 Question sur WhatsApp'
+    },
+    en: {
+      dir: 'ltr',
+      eyebrow: agencyCity,
+      title: 'Modern & Affordable Car Rental with Direct Booking',
+      desc: 'Free delivery to Agadir Al Massira Airport, hotels, and Inezgane. Fully insured fleet with unlimited mileage and instant WhatsApp reservation.',
+      ctaFleet: 'Explore Fleet',
+      ctaCalc: 'Calculate Rate',
+      fleetTitle: 'Available Fleet',
+      fleetSub: 'Choose your category and book directly',
+      simTitle: 'Direct Booking & Long-Stay Discount Calculator',
+      simSub: 'Automatic -10% off for 7+ days and -15% off for 15+ days',
+      btnConfirm: 'Confirm via WhatsApp',
+      waFloat: '💬 Ask on WhatsApp'
+    }
+  };
+
+  function setLang(lang, btn) {
+    const d = dict[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = d.dir;
+    document.getElementById('hero-eyebrow').textContent = d.eyebrow;
+    document.getElementById('hero-title').textContent = d.title;
+    document.getElementById('hero-desc').textContent = d.desc;
+    document.getElementById('cta-fleet').textContent = d.ctaFleet;
+    document.getElementById('cta-calc').textContent = d.ctaCalc;
+    document.getElementById('fleet-title').textContent = d.fleetTitle;
+    document.getElementById('fleet-sub').textContent = d.fleetSub;
+    document.getElementById('sim-title').textContent = d.simTitle;
+    document.getElementById('sim-sub').textContent = d.simSub;
+    document.getElementById('btn-confirm').textContent = d.btnConfirm;
+    document.getElementById('wa-float-btn').textContent = d.waFloat;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  calcTotal();
+</script>
+</body>
+</html>
